@@ -3,9 +3,11 @@ import ProductCard from './ProductCard'
 
 export default function ProductGrid({ products }) {
   return (
-    <section className="grid-section" id="products">
-      <div className="grid-section__grid">
-        {products.map(product => (
+    <section className="wrap block" id="products">
+      <p className="label">Platform directory</p>
+      <h2>Products and Platforms</h2>
+      <div className="grid four">
+        {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
       </div>

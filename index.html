@@ -1,11 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Techborg</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>Technology, Research and Entertainment | Techborg</title>
+    <link rel="icon" href="/mark.svg" />
+    <link
+      rel="preload"
+      as="image"
+      href="/world-mobile.webp"
+      media="(max-width:700px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/world-medium.webp"
+      media="(700px < width <= 1440px)"
+      fetchpriority="high"
+    />
+    <link rel="preload" as="image" href="/world.webp" media="(width > 1440px)" fetchpriority="high" />
+    <link rel="canonical" href="https://techborg.in/" />
+    <meta name="theme-color" content="#03080F" />
+    <meta name="robots" content="index,follow" />
+    <meta
+      name="description"
+      content="Explore Techborg Digital Labs, Studios and Games: intelligent systems, research, original films and interactive experiences from India."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Techborg — Building the Next Generation of Digital Worlds." />
+    <meta
+      property="og:description"
+      content="Technology, research, films and games from India for the world."
+    />
+    <meta property="og:url" content="https://techborg.in/" />
+    <meta property="og:image" content="https://techborg.in/world.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Techborg",
+        "url": "https://techborg.in/",
+        "email": "mail@techborg.in",
+        "sameAs": ["https://github.com/techborg", "https://x.com/tech_borg"],
+        "subOrganization": [
+          { "@type": "Organization", "name": "Techborg Digital Labs" },
+          { "@type": "Organization", "name": "Techborg Studios" },
+          { "@type": "Organization", "name": "Techborg Games" }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

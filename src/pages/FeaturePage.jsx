@@ -1,54 +1,67 @@
-import React from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { Link, useParams, useLocation } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
 import { features } from '../data/features'
+import { email } from '../data/site'
 
+const documents = {
+  '/privacy': [
+    'Privacy Policy',
+    'Site search runs in your browser. This website does not save your search terms or set advertising cookies. Our hosting provider may process network information such as your IP address to deliver and protect the site.',
+    'Email links open your own mail application. If you send an enquiry, the recipient receives your address and message. External products and social platforms have their own privacy practices.',
+  ],
+  '/terms': [
+    'Terms of Service',
+    'This site provides information about Techborg and its plans. Project descriptions and target platforms are subject to change and do not guarantee availability or a release date.',
+    'Use this website lawfully. Images and other content belong to their respective rights holders. External websites and services are subject to their own terms.',
+  ],
+}
 export default function FeaturePage() {
   const { id } = useParams()
-  const navigate = useNavigate()
+  const { pathname } = useLocation()
   const feature = features.find((f) => f.id === id)
-
-  if (!feature) {
-    return (
-      <div className="feature-page feature-page--notfound">
-        <p>Feature not found.</p>
-        <Link to="/">← Back home</Link>
-      </div>
-    )
-  }
-
+  const [title, ...paragraphs] = documents[pathname] || [id ? 'Feature not found' : 'Page not found']
   return (
-    <div className="feature-page">
-      <div className="feature-page__inner">
-        <button className="feature-page__back" onClick={() => navigate(-1)}>
-          ← Back
-        </button>
-        <div className="feature-page__hero">
-          <span className="feature-page__icon">{feature.icon}</span>
-          <div>
-            <p className="feature-page__tagline">{feature.tagline}</p>
-            <h1 className="feature-page__title">{feature.title}</h1>
-          </div>
-        </div>
-        <p className="feature-page__desc">{feature.desc}</p>
-        <div className="feature-page__details">
+    <article className="detail wrap block">
+      <Link className="textlink" to={feature ? '/#labs' : '/'}>
+        <ArrowLeft size={18} />
+        Back to {feature ? 'divisions' : 'home'}
+      </Link>
+      {feature ? (
+        <>
+          <p className="label">Techborg Digital Labs</p>
+          <h1>{feature.title}</h1>
+          <p>{feature.desc}</p>
           <h2>Key Applications</h2>
           <ul>
             {feature.details.map((d) => (
               <li key={d}>{d}</li>
             ))}
           </ul>
-        </div>
-        <div className="feature-page__others">
           <h2>Explore More</h2>
-          <div className="feature-page__others-grid">
-            {features.filter((f) => f.id !== id).map((f) => (
-              <Link to={`/features/${f.id}`} key={f.id} className="feature-pill">
-                <span>{f.icon}</span> {f.title}
-              </Link>
-            ))}
+          <div className="actions">
+            {features
+              .filter((f) => f.id !== id)
+              .map(({ Icon, id, title }) => (
+                <Link key={id} className="btn" to={'/features/' + id}>
+                  <Icon size={18} />
+                  {title}
+                </Link>
+              ))}
           </div>
-        </div>
-      </div>
-    </div>
+        </>
+      ) : (
+        <>
+          <h1>{title}</h1>
+          {paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          {paragraphs.length > 0 && (
+            <a className="textlink" href={'mailto:' + email}>
+              {email}
+            </a>
+          )}
+        </>
+      )}
+    </article>
   )
 }

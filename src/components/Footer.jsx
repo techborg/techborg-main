@@ -1,25 +1,68 @@
-import React from 'react'
+import { Link } from 'react-router-dom'
+import { Brand } from './Navbar'
+import { organizations, email, github } from '../data/site'
+import { products } from '../data/products'
+import { ArrowUpRight } from 'lucide-react'
 
 export default function Footer() {
   return (
-    <footer className="footer" id="about">
-      <div className="footer__inner">
-        <div className="footer__brand">
-          <span className="navbar__logo">✦</span>
-          <span className="navbar__name">Techborg</span>
-          <p>Curating the best web products for modern teams.</p>
+    <footer className="band" id="contact">
+      <div className="wrap">
+        <div className="foot">
+          <div>
+            <Brand />
+            <h2>Get in Touch</h2>
+            <a href={'mailto:' + email} className="textlink">
+              {email} <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <div>
+            <h3>Organizations</h3>
+            {organizations.map((o) => (
+              <Link key={o.id} to={'/#' + o.id}>
+                {o.name}
+              </Link>
+            ))}
+          </div>
+          <div>
+            <h3>Products</h3>
+            {products.map((p) =>
+              p.url ? (
+                <a key={p.id} href={p.url}>
+                  {p.name} ↗
+                </a>
+              ) : (
+                <Link key={p.id} to="/features/os">
+                  {p.name}
+                </Link>
+              ),
+            )}
+          </div>
+          <div>
+            <h3>Company</h3>
+            <Link to="/#about">About</Link>
+            <Link to="/#careers">Careers</Link>
+            <Link to="/#newsroom">Newsroom</Link>
+          </div>
+          <div>
+            <h3>Developers</h3>
+            <a href={github}>GitHub ↗</a>
+            <Link to="/#research">Research</Link>
+            <Link to="/#labs">Technology divisions</Link>
+          </div>
         </div>
-        <div className="footer__links">
-          <h4>Categories</h4>
-          <a href="https://learn.techborg.in">Learn</a>
+        <div className="legal">
+          <a href="https://www.facebook.com/techborgfb">Facebook ↗</a>
+          <a href="https://www.instagram.com/techborg.in/">Instagram ↗</a>
+          <a href="https://x.com/tech_borg">X ↗</a>
+          <a href="https://www.youtube.com/@techborg">YouTube ↗</a>
+          <a href="https://telegram.me/techborgchannel">Telegram ↗</a>
         </div>
-        <div className="footer__links">
-          <h4>About</h4>
-          <a href="#about">Our Mission</a>
+        <div className="legal">
+          <span>© {new Date().getFullYear()} Techborg</span>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms of Service</Link>
         </div>
-      </div>
-      <div className="footer__bottom">
-        <p>© {new Date().getFullYear()} Techborg. Built with Love.</p>
       </div>
     </footer>
   )
