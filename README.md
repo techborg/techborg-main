@@ -39,7 +39,8 @@ Review the generated preview URL. Only merge into `main` following approval thro
 ## Review checks
 
 - Local production build: pass. Chrome checks covered 360, 390, 480, 768, 820, 1024, 1280, 1440, 1920 and 2560 px. Check menu, search, Escape, slide controls, section navigation, all ten sitemap routes and invalid paths. No horizontal overflow, missing internal targets, image decode failures or console errors observed.
-- Mobile Lighthouse on local preview: performance 93, accessibility 100, best practices 100, SEO 100. Results vary by hardware and network. Automated axe checks on desktop/mobile home and a feature page found no violations. Manual assistive technology and cross-browser review still needed.
+- Mobile Lighthouse on local preview: performance 93, accessibility 100, best practices 100, SEO 100. Results vary by hardware and network. Automated axe checks on desktop/mobile home and a feature page found no violations.
+- Playwright checks in Chrome, Firefox and WebKit: hero controls retain their vertical position across all three slides at 320–2560px. Arrow keys, mobile drawer, Escape, search and navigation to/from a division passed. Chrome also passed an emulated horizontal swipe. Physical device and assistive technology checks are still pending.
 - `npm audit --omit=dev`: zero findings. Full audit still reports two development-tool findings (Vite/esbuild); npm proposes a breaking Vite upgrade. Keep local development on localhost.
 - Render site responded with its product title. AI and Learn returned Cloudflare challenges (403); the supplied URLs remain marked unverified. Confirm access before changing their status. No verified OS product URL; its link goes to the division page.
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowRight, ArrowLeft, CirclePlay, ChevronDown } from 'lucide-react'
 
 const slides = [
@@ -49,9 +49,39 @@ const slides = [
 ]
 export default function HeroSection() {
   const [index, setIndex] = useState(0)
+  const start = useRef(null)
   const slide = slides[index]
+  function move(direction) {
+    setIndex((current) => (current + direction + slides.length) % slides.length)
+  }
+  function onSwipe(event) {
+    const first = start.current
+    start.current = null
+    if (!first || event.touches.length) return
+    const last = event.changedTouches[0]
+    const dx = last.clientX - first.clientX
+    const dy = last.clientY - first.clientY
+    if (Math.abs(dx) >= 50 && Math.abs(dx) > 2 * Math.abs(dy)) move(dx < 0 ? 1 : -1)
+  }
   return (
-    <section id="home" aria-label="Techborg highlights" className="hero">
+    <section
+      id="home"
+      aria-label="Techborg highlights"
+      aria-roledescription="carousel"
+      className="hero"
+      onTouchStart={(event) => {
+        start.current = event.touches.length === 1 ? event.touches[0] : null
+      }}
+      onTouchEnd={onSwipe}
+      onKeyDown={(event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+        event.preventDefault()
+        if (event.target.closest('.copy'))
+          event.currentTarget.querySelector('.controls button').focus({ preventScroll: true })
+        move(event.key === 'ArrowLeft' ? -1 : 1)
+      }}
+    >
       <picture key={slide.image}>
         {!index && (
           <>
@@ -62,36 +92,51 @@ export default function HeroSection() {
         <img fetchpriority="high" src={`/${slide.image}.webp`} alt="" />
       </picture>
       <div className="wrap stage">
-        <div className="copy" aria-live="polite">
-          <p className="label">{slide.label}</p>
-          <h1>{slide.heading}</h1>
-          <p>{slide.text}</p>
-          <div className="actions">
-            <a className="btn primary" href={'#' + slide.link}>
-              {slide.action}
-              <ArrowRight size={18} />
-            </a>
-            <button className="btn" disabled title="Showreel unavailable">
-              <CirclePlay size={20} />
-              Watch Showreel
-            </button>
-          </div>
+        <div className="slide-stack" aria-live="polite">
+          {slides.map((item, position) => (
+            <div
+              className="copy"
+              key={item.image}
+              aria-hidden={position !== index}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${position + 1} of ${slides.length}`}
+            >
+              <p className="label">{item.label}</p>
+              {position === index ? (
+                <h1>{item.heading}</h1>
+              ) : (
+                <div className="slide-heading">{item.heading}</div>
+              )}
+              <p>{item.text}</p>
+              <div className="actions">
+                <a className="btn primary" href={'#' + item.link}>
+                  {item.action}
+                  <ArrowRight size={18} />
+                </a>
+                <button className="btn" disabled title="Showreel unavailable">
+                  <CirclePlay size={20} />
+                  Watch Showreel
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
         <div className="controls">
-          <div className="count">
+          <div className="count" aria-hidden="true">
             0{index + 1}
             <div>
-              <i style={{ width: `${((index + 1) * 100) / 3}%` }} />
+              <i style={{ width: `${((index + 1) * 100) / slides.length}%` }} />
             </div>
             <span>03</span>
           </div>
           <a href="#organizations" className="scroll" aria-label="Scroll to ecosystem">
             <ChevronDown size={22} />
           </a>
-          <button aria-label="Previous highlight" onClick={() => setIndex((index + 2) % 3)}>
+          <button aria-label="Previous highlight" onClick={() => move(-1)}>
             <ArrowLeft size={20} />
           </button>
-          <button aria-label="Next highlight" onClick={() => setIndex((index + 1) % 3)}>
+          <button aria-label="Next highlight" onClick={() => move(1)}>
             <ArrowRight size={20} />
           </button>
         </div>
