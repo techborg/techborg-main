@@ -6,7 +6,7 @@ import FeaturesSection from './components/FeaturesSection'
 import ProductGrid from './components/ProductGrid'
 import Footer from './components/Footer'
 import { products } from './data/products'
-import { features } from './data/features'
+import { metadata } from './data/pages'
 import Stories from './components/Stories'
 const FeaturePage = lazy(() => import('./pages/FeaturePage'))
 
@@ -31,17 +31,14 @@ class Boundary extends Component {
 function PagePosition() {
   const { pathname, hash, key } = useLocation()
   useEffect(() => {
-    const feature = features.find((f) => '/features/' + f.id === pathname)
-    const name =
-      feature?.title ||
-      {
-        '/': 'Technology, Research and Entertainment',
-        '/privacy': 'Privacy Policy',
-        '/terms': 'Terms of Service',
-      }[pathname]
-    document.title = `${name || 'Page not found'} | Techborg`
-    document.querySelector('link[rel=canonical]').href = 'https://techborg.in' + pathname
-    document.querySelector('meta[name=robots]').content = name ? 'index,follow' : 'noindex'
+    const { title, headline, description, url, robots } = metadata(pathname)
+    document.title = title
+    document.querySelector('link[rel=canonical]').href = url
+    document.querySelector('meta[name=robots]').content = robots
+    document.querySelector('meta[name=description]').content = description
+    document.querySelector('meta[property="og:title"]').content = headline
+    document.querySelector('meta[property="og:description"]').content = description
+    document.querySelector('meta[property="og:url"]').content = url
     if (!hash && key === 'default') return
     const target = document.getElementById(hash.slice(1)) || document.querySelector('main')
     target.tabIndex = -1

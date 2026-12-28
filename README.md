@@ -16,7 +16,7 @@ The original checkout was a static SPA with product links and four division page
 Changed and added files:
 
 - `package.json`, `package-lock.json`: Lucide, locally hosted Inter and Space Grotesk, compatible dependency fixes.
-- `index.html`, `public/robots.txt`, `public/sitemap.xml`: metadata, responsive preload, structured data and crawl directives.
+- `index.html`, `vite.config.js`, `src/data/pages.js`, `public/robots.txt`: metadata, responsive preload, structured data and crawl directives. The build emits `dist/sitemap.xml` and HTML files for each route with their own canonical URL and social metadata.
 - `src/App.jsx`, `src/pages/FeaturePage.jsx`: route handling, titles, canonical links, loading/error states, division pages, privacy and terms.
 - `src/index.css`: shared tokens in `:root`, responsive layout, focus and reduced-motion styles.
 - `src/components/{Navbar,HeroSection,FeaturesSection,ProductGrid,ProductCard,Stories,Footer}.jsx`: navigation, search, highlights, organization and division cards, product directory, editorial sections and footer.
@@ -24,7 +24,7 @@ Changed and added files:
 - `public/mark.svg`, `public/*.webp`, `public/{inter,space-grotesk}-license.txt`: artwork and font notices. Sources below.
 - `README.md`: audit, maintenance and preview instructions.
 
-Routes: `/`, `/features/{robotics,drones,ai,blockchain}` (original), `/features/{render,learn,os}`, `/privacy`, `/terms`. Unknown routes show a recovery link and request `noindex` on the client. Keep `public/sitemap.xml` in sync when adding routes.
+Routes: `/`, `/features/{robotics,drones,ai,blockchain}` (original), `/features/{render,learn,os}`, `/privacy`, `/terms`. Unknown routes show a recovery link and request `noindex` on the client. Division metadata is derived from `features.js`; register other new routes in `src/data/pages.js`. Search matches titles first, then division applications and related keywords. Enter opens the first result.
 
 ## Cloudflare Pages
 

@@ -1,19 +1,51 @@
 import { useState, useRef, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowUpRight, ChevronDown, Menu, Search, X } from 'lucide-react'
 import { navigation, organizations } from '../data/site'
 import { features } from '../data/features'
 import { products } from '../data/products'
 
+const keywords = {
+  about: 'leadership mission vision roots India',
+  careers: 'jobs internships developer community open source GitHub partnerships',
+  newsroom: 'news announcements media press updates',
+  research: 'distributed computing autonomous systems digital media innovation',
+  contact: 'email mail enquiries get in touch',
+  studios: 'original movies series productions',
+  games: '2D 3D PC mobile console gaming',
+}
 const destinations = [
-  ...Object.entries(navigation).map(([id, name]) => [name, `/#${id}`]),
-  ...organizations.map(({ name, id }) => [name, `/#${id}`]),
-  ...features.map(({ title, id }) => [title, `/features/${id}`]),
+  ...Object.entries(navigation).map(([id, name]) => [name, `/#${id}`, keywords[id]]),
+  ...organizations.map(({ name, id, description }) => [
+    name,
+    `/#${id}`,
+    [description, keywords[id]].join(' '),
+  ]),
+  ...features.map(({ title, id, details, summary }) => [
+    title,
+    `/features/${id}`,
+    [id, summary, ...details].join(' '),
+  ]),
   ...products.filter((p) => p.id !== 'os').map(({ name }) => [name, '/#products']),
   ['The Last Monsoon Lantern', '/#studios'],
   ['Privacy Policy', '/privacy'],
   ['Terms of Service', '/terms'],
 ]
+function searchSite(query) {
+  const words = query.toLowerCase().match(/[\p{L}\p{N}]+/gu)
+  if (!words) return destinations
+  const titles = []
+  const related = []
+  for (const item of destinations) {
+    const [name, , terms = ''] = item
+    const title = name.toLowerCase().split(/\W+/)
+    const text = title.concat(terms.toLowerCase().split(/\W+/))
+    const matches = (tokens) => words.every((word) => tokens.some((token) => token.startsWith(word)))
+    if (matches(title)) titles.push(item)
+    else if (matches(text)) related.push(item)
+  }
+  return [...titles, ...related]
+}
 export function Brand() {
   return (
     <Link className="brand" to="/#home">
@@ -30,9 +62,8 @@ export default function Navbar() {
   const search = useRef(null),
     drawer = useRef(null),
     group = useRef(null)
-  const matches = destinations.filter(([name]) =>
-    name.toLowerCase().includes(query.trim().toLowerCase()),
-  )
+  const navigate = useNavigate()
+  const matches = searchSite(query)
   useEffect(() => {
     function update() {
       const sections = document.querySelectorAll('main [id], footer[id]')
@@ -42,7 +73,9 @@ export default function Navbar() {
       setActive(
         window.scrollY > 0 &&
           window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
-          ? 'contact'
+          ? hash === '#careers' && current?.id === 'careers'
+            ? 'careers'
+            : 'contact'
           : current?.id || 'home',
       )
     }
@@ -147,19 +180,36 @@ export default function Navbar() {
         <nav aria-label="Mobile">{links(true)}</nav>
       </dialog>
       <dialog ref={search} aria-label="Site search" className="search">
-        <div className="row">
+        <form
+          className="row"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (!query.trim() || !matches.length) return
+            close()
+            navigate(matches[0][1])
+          }}
+        >
           <Search />
           <input
             type="search"
             aria-label="Search Techborg"
             placeholder="Search Techborg"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              search.current.querySelector('.results').scrollTop = 0
+            }}
           />
-          <button aria-label="Close search" onClick={close}>
+          <button type="button" aria-label="Close search" onClick={close}>
             <X />
           </button>
-        </div>
+        </form>
+        <p role="status" className="search-summary">
+          {matches.length
+            ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
+            : 'No results. Try a product or organization name.'}
+        </p>
         <div className="results">
           {matches.map(([name, to]) => (
             <Link key={name} onClick={close} to={to}>
@@ -167,7 +217,6 @@ export default function Navbar() {
               <ArrowUpRight size={16} />
             </Link>
           ))}
-          {!matches.length && <p role="status">No results. Try a product or organization name.</p>}
         </div>
       </dialog>
     </header>

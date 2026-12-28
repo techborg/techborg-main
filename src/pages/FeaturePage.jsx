@@ -1,6 +1,7 @@
 import { Link, useParams, useLocation } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { features } from '../data/features'
+import { products } from '../data/products'
 import { email } from '../data/site'
 
 const documents = {
@@ -19,6 +20,7 @@ export default function FeaturePage() {
   const { id } = useParams()
   const { pathname } = useLocation()
   const feature = features.find((f) => f.id === id)
+  const product = products.find((p) => p.id === id)
   const [title, ...paragraphs] = documents[pathname] || [id ? 'Feature not found' : 'Page not found']
   return (
     <article className="detail wrap block">
@@ -28,9 +30,22 @@ export default function FeaturePage() {
       </Link>
       {feature ? (
         <>
-          <p className="label">Techborg Digital Labs</p>
+          <p className="label">
+            <feature.Icon size={24} />
+            Techborg Digital Labs
+          </p>
           <h1>{feature.title}</h1>
           <p>{feature.desc}</p>
+          {product && (
+            <div className="actions">
+              {product.url && (
+                <a className="btn primary" href={product.url} target="_blank" rel="noreferrer">
+                  Visit {product.name} <ExternalLink size={16} />
+                </a>
+              )}
+              <small>{product.status}</small>
+            </div>
+          )}
           <h2>Key Applications</h2>
           <ul>
             {feature.details.map((d) => (

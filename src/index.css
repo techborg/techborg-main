@@ -312,6 +312,10 @@ dialog::backdrop {
   min-width: 0;
   padding: 6px;
 }
+.search-summary {
+  font-size: 14px;
+  margin: 14px 12px 0;
+}
 .results {
   max-height: 52dvh;
   overflow: auto;
