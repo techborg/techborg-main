@@ -230,12 +230,13 @@ header {
   height: auto;
 }
 nav {
-  gap: clamp(16px, 1.9vw, 40px);
+  gap: clamp(16px, 1.5vw, 40px);
   font-size: clamp(14px, 1.02vw, 18px);
   font-weight: 500;
 }
 .bar nav > a,
 .group > button {
+  white-space: nowrap;
   position: relative;
   display: flex;
   align-items: center;

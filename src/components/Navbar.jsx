@@ -7,7 +7,8 @@ import { products } from '../data/products'
 
 const keywords = {
   about: 'leadership mission vision roots India',
-  careers: 'jobs internships developer community open source GitHub partnerships',
+  careers: 'jobs internships developer community partnerships',
+  'open-source': 'Forgejo GitHub repositories code contribute contributions issues bugs pull requests releases version control',
   newsroom: 'news announcements media press updates',
   research: 'distributed computing autonomous systems digital media innovation',
   contact: 'email mail enquiries get in touch',

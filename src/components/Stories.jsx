@@ -1,5 +1,5 @@
 import { ArrowUpRight, Plus, Network, Orbit, ScanLine } from 'lucide-react'
-import { email, github } from '../data/site'
+import { email, forge } from '../data/site'
 
 function Notes({ items }) {
   return (
@@ -69,6 +69,39 @@ function ResearchSection() {
           </article>
         ))}
       </div>
+    </section>
+  )
+}
+function OpenSourceSection() {
+  return (
+    <section className="block wrap split" id="open-source">
+      <div>
+        <p className="label">Developer community</p>
+        <h2>Open Source</h2>
+        <p>
+          Explore Techborg’s public repositories and releases. Your first contribution could be a
+          clearer setup guide, a bug report or a small fix.
+        </p>
+        <a className="textlink" href={forge}>
+          Open Techborg Forge <ArrowUpRight size={16} />
+        </a>
+      </div>
+      <Notes
+        items={[
+          [
+            'Choose a project',
+            'Read the README to see what the project does and how to run it. Check its license and contribution guide before you start.',
+          ],
+          [
+            'Report a bug',
+            'Search existing issues first. If the problem is new, include the steps to reproduce it, your setup and what you expected to happen.',
+          ],
+          [
+            'Submit a change',
+            'Keep your pull request focused on one change. Explain why it helps, link any related issue and describe how you tested it.',
+          ],
+        ]}
+      />
     </section>
   )
 }
@@ -186,9 +219,9 @@ function Careers() {
           ],
           [
             'Developer community',
-            'Explore public code and open-source contribution opportunities.',
-            'Visit GitHub',
-            github,
+            'Learn how to report bugs, improve documentation and submit changes.',
+            'Explore open source',
+            '#open-source',
           ],
           [
             'Partnerships',
@@ -259,6 +292,7 @@ export default function Stories() {
         </Showcase>
       </div>
       <ResearchSection />
+      <OpenSourceSection />
       <AboutSection />
       <GlobalVision />
       <Newsroom />

@@ -25,9 +25,11 @@ export const navigation = {
   organizations: 'Organizations',
   products: 'Products',
   research: 'Research',
+  'open-source': 'Open Source',
   careers: 'Careers',
   newsroom: 'Newsroom',
   contact: 'Contact',
 }
 export const email = 'mail@techborg.in'
 export const github = 'https://github.com/techborg'
+export const forge = import.meta.env.VITE_FORGE_URL || 'https://git.techborg.in'

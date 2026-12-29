@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Brand } from './Navbar'
-import { organizations, email, github } from '../data/site'
+import { organizations, email, forge, github } from '../data/site'
 import { products } from '../data/products'
 import { ArrowUpRight } from 'lucide-react'
 
@@ -46,6 +46,8 @@ export default function Footer() {
           </div>
           <div>
             <h3>Developers</h3>
+            <Link to="/#open-source">Open Source</Link>
+            <a href={forge}>Techborg Forge ↗</a>
             <a href={github}>GitHub ↗</a>
             <Link to="/#research">Research</Link>
             <Link to="/#labs">Technology divisions</Link>
