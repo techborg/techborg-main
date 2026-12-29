@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" width="720" height="720" viewBox="0 0 72 72">
+  <title>Techborg</title>
+  <desc>Techborg's angular blue T on a deep navy background.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#00daff"/>
+      <stop offset="1" stop-color="#0070ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="72" height="72" fill="#070d1a"/>
+  <path fill="url(#blue)" d="M10 15.5h52l-6 9H16zm9 13h15v28l-8-6V36.5h-2zm19 0h15l-5 8h-2v14l-8 6z"/>
+</svg>
