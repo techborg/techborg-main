@@ -48,6 +48,8 @@ export default function Footer() {
             <h3>Developers</h3>
             <Link to="/#open-source">Open Source</Link>
             <a href={forge}>Techborg Forge ↗</a>
+            <a href={`${forge}/?discover=dashboard#contribute`}>Contributor dashboard ↗</a>
+            <a href={`${forge}/assets/contribute/developers.html?v=3`}>Developer portal ↗</a>
             <a href={github}>GitHub ↗</a>
             <Link to="/#research">Research</Link>
             <Link to="/#labs">Technology divisions</Link>

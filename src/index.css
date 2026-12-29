@@ -589,6 +589,33 @@ a.card:hover {
 .notes {
   margin-top: 24px;
 }
+.forge-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 0;
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+}
+.forge-links a:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.forge-links small {
+  display: block;
+  margin-top: 5px;
+  color: #a9bfd5;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.forge-links svg {
+  flex: none;
+  color: var(--cyan);
+}
+.forge-links a:hover {
+  color: var(--cyan);
+}
 details {
   border-top: 1px solid var(--border);
 }

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowUpRight, ChevronDown, Menu, Search, X } from 'lucide-react'
-import { navigation, organizations } from '../data/site'
+import { developerLinks, navigation, organizations } from '../data/site'
 import { features } from '../data/features'
 import { products } from '../data/products'
 
@@ -29,6 +29,7 @@ const destinations = [
   ]),
   ...products.filter((p) => p.id !== 'os').map(({ name }) => [name, '/#products']),
   ['The Last Monsoon Lantern', '/#studios'],
+  ...developerLinks,
   ['Privacy Policy', '/privacy'],
   ['Terms of Service', '/terms'],
 ]
@@ -188,7 +189,9 @@ export default function Navbar() {
             event.preventDefault()
             if (!query.trim() || !matches.length) return
             close()
-            navigate(matches[0][1])
+            const to = matches[0][1]
+            if (/^https?:\/\//i.test(to)) window.location.assign(to)
+            else navigate(to)
           }}
         >
           <Search />

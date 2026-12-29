@@ -1,5 +1,5 @@
 import { ArrowUpRight, Plus, Network, Orbit, ScanLine } from 'lucide-react'
-import { email, forge } from '../data/site'
+import { developerLinks, email, forge } from '../data/site'
 
 function Notes({ items }) {
   return (
@@ -79,29 +79,21 @@ function OpenSourceSection() {
         <p className="label">Developer community</p>
         <h2>Open Source</h2>
         <p>
-          Explore Techborg’s public repositories and releases. Your first contribution could be a
-          clearer setup guide, a bug report or a small fix.
+          Help improve Techborg’s open source projects. Start with a clearer setup guide,
+          a bug report or a small fix. Our contributor hub has the steps for your first pull request.
         </p>
-        <a className="textlink" href={forge}>
-          Open Techborg Forge <ArrowUpRight size={16} />
+        <a className="btn primary" href={`${forge}/#contribute`}>
+          Open contributor hub <ArrowUpRight size={16} />
         </a>
       </div>
-      <Notes
-        items={[
-          [
-            'Choose a project',
-            'Read the README to see what the project does and how to run it. Check its license and contribution guide before you start.',
-          ],
-          [
-            'Report a bug',
-            'Search existing issues first. If the problem is new, include the steps to reproduce it, your setup and what you expected to happen.',
-          ],
-          [
-            'Submit a change',
-            'Keep your pull request focused on one change. Explain why it helps, link any related issue and describe how you tested it.',
-          ],
-        ]}
-      />
+      <nav aria-label="Open source resources" className="forge-links">
+        {developerLinks.map(([title, href, description]) => (
+          <a href={href} key={title}>
+            <span>{title}<small>{description}</small></span>
+            <ArrowUpRight size={20} aria-hidden="true" />
+          </a>
+        ))}
+      </nav>
     </section>
   )
 }
