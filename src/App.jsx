@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect } from 'react'
+import { Component, Suspense, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
@@ -8,7 +8,7 @@ import Footer from './components/Footer'
 import { products } from './data/products'
 import { metadata } from './data/pages'
 import Stories from './components/Stories'
-const FeaturePage = lazy(() => import('./pages/FeaturePage'))
+import FeaturePage from './pages/FeaturePage'
 
 class Boundary extends Component {
   state = { failed: false }
