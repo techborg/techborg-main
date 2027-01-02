@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowUpRight, ChevronDown, Menu, Search, X } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { developerLinks, navigation, organizations } from '../data/site'
 import { features } from '../data/features'
-import { products } from '../data/products'
+import { useTheme } from '../hooks/useTheme'
 
 const keywords = {
   about: 'leadership mission vision roots India',
@@ -27,7 +27,6 @@ const destinations = [
     `/features/${id}`,
     [id, summary, ...details].join(' '),
   ]),
-  ...products.filter((p) => p.id !== 'os').map(({ name }) => [name, '/#products']),
   ['The Last Monsoon Lantern', '/#studios'],
   ...developerLinks,
   ['Privacy Policy', '/privacy'],
@@ -49,15 +48,17 @@ function searchSite(query) {
   return [...titles, ...related]
 }
 export function Brand() {
+  const theme = useTheme()
   return (
     <Link className="brand" to="/#home">
-      <img width="44" height="40" src="/mark.svg" alt="" />
-      TECHBORG
+      <img className="parent-mark" src={`/brand/Techborg-Icon-${theme}.svg`} width="72" height="72" alt="" />
+      <span>TECHBORG</span>
     </Link>
   )
 }
 export default function Navbar() {
   const [query, setQuery] = useState('')
+  const [theme, setTheme] = useState('light')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
   const { pathname, hash } = useLocation()
@@ -66,6 +67,21 @@ export default function Navbar() {
     group = useRef(null)
   const navigate = useNavigate()
   const matches = searchSite(query)
+  useEffect(() => {
+    const saved = localStorage.getItem('techborg-theme')
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const initial = saved || (prefersDark ? 'dark' : 'light')
+    setTheme(initial)
+    document.documentElement.setAttribute('data-theme', initial)
+    document.querySelector('meta[name="theme-color"]').content = initial === 'dark' ? '#03080f' : '#0b0f19'
+  }, [])
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light'
+    setTheme(next)
+    document.documentElement.setAttribute('data-theme', next)
+    document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#03080f' : '#0b0f19'
+    localStorage.setItem('techborg-theme', next)
+  }
   useEffect(() => {
     function update() {
       const sections = document.querySelectorAll('main [id], footer[id]')
@@ -98,7 +114,9 @@ export default function Navbar() {
     search.current.close()
   }
   const links = (mobile = false) =>
-    Object.entries(navigation).map(([id, label]) => {
+    Object.entries(navigation)
+      .filter(([id]) => id !== 'research' && id !== 'open-source')
+      .map(([id, label]) => {
       const selected =
         pathname === '/' &&
         (active === id || (id === 'organizations' && organizations.some((o) => o.id === active)))
@@ -163,9 +181,16 @@ export default function Navbar() {
           >
             <Search size={21} />
           </button>
-          <Link className="btn primary" to="/#contact">
-            Get in Touch <ArrowUpRight size={17} />
+          <Link className="btn" to="/#contact">
+            Get in touch <ArrowUpRight size={17} />
           </Link>
+          <button
+            aria-label="Toggle dark mode"
+            onClick={toggleTheme}
+            title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          >
+            {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+          </button>
           <button
             className="menu"
             aria-label="Open navigation"
@@ -212,7 +237,7 @@ export default function Navbar() {
         <p role="status" className="search-summary">
           {matches.length
             ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
-            : 'No results. Try a product or organization name.'}
+            : 'No results. Try a product or organisation name.'}
         </p>
         <div className="results">
           {matches.map(([name, to]) => (

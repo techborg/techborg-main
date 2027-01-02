@@ -1,5 +1,6 @@
 import { ArrowUpRight, Plus, Network, Orbit, ScanLine } from 'lucide-react'
 import { developerLinks, email, forge } from '../data/site'
+import { useTheme } from '../hooks/useTheme'
 
 function Notes({ items }) {
   return (
@@ -17,16 +18,18 @@ function Notes({ items }) {
   )
 }
 function Showcase({ id, name, image, label, title, children, items }) {
+  const theme = useTheme()
   return (
     <section id={id} className="wrap split showcase">
-      <div className="still">
+      <figure className="still">
         <img src={`/${image}.webp`} loading="lazy" alt="" />
-        <div>
+        <figcaption>
           <p className="label">{label}</p>
           <h3>{title}</h3>
-        </div>
-      </div>
+        </figcaption>
+      </figure>
       <div>
+        <img className="organisation-mark" src={`/brand/${id === 'studios' ? 'Studios' : 'Games'}-Icon-${theme}.svg`} width="72" height="72" alt="" loading="lazy" />
         <h2>{name}</h2>
         <p>{children}</p>
         <Notes items={items} />
@@ -35,18 +38,19 @@ function Showcase({ id, name, image, label, title, children, items }) {
   )
 }
 function ResearchSection() {
+  const theme = useTheme()
   const areas = [
     [
       Network,
       'Computing',
-      'Distributed Computing · Operating Systems · Blockchain Technology',
+      'Distributed Computing · Blockchain Technology',
       'How can a network of machines share a rendering job and recover when one worker goes offline?',
     ],
     [
       Orbit,
-      'Intelligent machines',
-      'Artificial Intelligence · Autonomous Systems · Robotics',
-      'How can a drone distinguish a moving obstacle from a change in light?',
+      'Computer vision',
+      'Artificial Intelligence · Image Processing',
+      'How can a model distinguish a moving object from a change in light?',
     ],
     [
       ScanLine,
@@ -58,11 +62,12 @@ function ResearchSection() {
   return (
     <section className="block wrap" id="research">
       <p className="label">Questions we explore</p>
-      <h2>Research and Innovation</h2>
+      <img className="research-logo" src={`/brand/Research-Logo-${theme === 'dark' ? 'white' : 'light'}.svg`} width="400" height="120" alt="Techborg Research" loading="lazy" />
+      <h2>Research and innovation</h2>
       <div className="grid">
         {areas.map(([Icon, name, fields, question]) => (
           <article className="card technical" key={name}>
-            <Icon size={54} strokeWidth={1} />
+            <Icon size={24} strokeWidth={2} aria-hidden="true" />
             <h3>{name}</h3>
             <p>{question}</p>
             <small>{fields}</small>
@@ -77,7 +82,7 @@ function OpenSourceSection() {
     <section className="block wrap split" id="open-source">
       <div>
         <p className="label">Developer community</p>
-        <h2>Open Source</h2>
+        <h2>Open source</h2>
         <p>
           Help improve Techborg’s open source projects. Start with a clearer setup guide,
           a bug report or a small fix. Our contributor hub has the steps for your first pull request.
@@ -103,13 +108,13 @@ function AboutSection() {
       <div className="block wrap split">
         <div>
           <p className="label">About Techborg</p>
-          <h2>A Digital Ecosystem for a More Creative and Intelligent World.</h2>
+          <h2>Make technology easier to understand, build and use.</h2>
         </div>
         <div>
           <p>
-            Based in India, Techborg brings software engineering, research, filmmaking and game
-            development together. Our mission is to give people better tools to learn, create and tell
-            stories.
+            Techborg Digital Labs is an India-based lab that brings education, AI tools and computing
+            resources together. We create practical learning experiences, software and computing tools,
+            test emerging engineering ideas and explain what each experiment demonstrates.
           </p>
           <Notes
             items={[
@@ -139,7 +144,7 @@ function GlobalVision() {
     <section className="wrap split block">
       <div>
         <p className="label">Global vision</p>
-        <h2>From India to the World.</h2>
+        <h2>From India to the world</h2>
         <p>
           Our ambition is to bring technology and stories made in India to learners, creators and players
           around the world.
@@ -172,7 +177,7 @@ function Newsroom() {
         <Notes
           items={[
             [
-              'Company · Meet the organizations',
+              'Company · Meet the organisations',
               'Digital Labs focuses on engineering and research. Studios develops screen stories, while Games explores interactive worlds.',
             ],
             [
@@ -201,7 +206,7 @@ function Careers() {
   return (
     <section className="block wrap" id="careers">
       <p className="label">Work with us</p>
-      <h2>Careers and Community</h2>
+      <h2>Careers and community</h2>
       <div className="grid">
         {[
           [

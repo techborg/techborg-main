@@ -1,11 +1,12 @@
 import { ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { features } from '../data/features'
+import ProductLogo from './ProductLogo'
 export default function ProductCard({ product: { id, name, url, status } }) {
-  const { Icon, summary } = features.find((f) => f.id === id)
+  const { summary } = features.find((f) => f.id === id)
   return (
-    <article className="card">
-      <Icon size={32} />
+    <article className={`card product-${id}`}>
+      <ProductLogo id={id} />
       <h3>{name}</h3>
       <p>{summary}</p>
       <small>{status}</small>
@@ -14,8 +15,8 @@ export default function ProductCard({ product: { id, name, url, status } }) {
           Visit website <ExternalLink size={16} />
         </a>
       ) : (
-        <Link className="textlink" to="/features/os">
-          About Techborg OS
+        <Link className="textlink" to={'/features/' + id}>
+          About {name}
         </Link>
       )}
     </article>

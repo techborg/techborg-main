@@ -11,13 +11,14 @@ export default function Footer() {
         <div className="foot">
           <div>
             <Brand />
-            <h2>Get in Touch</h2>
+            <p>Engineering the Future</p>
+            <h2>Get in touch</h2>
             <a href={'mailto:' + email} className="textlink">
               {email} <ArrowUpRight size={16} />
             </a>
           </div>
           <div>
-            <h3>Organizations</h3>
+            <h3>Organisations</h3>
             {organizations.map((o) => (
               <Link key={o.id} to={'/#' + o.id}>
                 {o.name}
@@ -32,7 +33,7 @@ export default function Footer() {
                   {p.name} ↗
                 </a>
               ) : (
-                <Link key={p.id} to="/features/os">
+                <Link key={p.id} to={'/features/' + p.id}>
                   {p.name}
                 </Link>
               ),

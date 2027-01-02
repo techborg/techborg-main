@@ -1,4 +1,5 @@
 import { BrainCircuit, Bot, Blocks, Cloud, GraduationCap, Monitor, Plane } from 'lucide-react'
+import { isVisible } from './visibility.js'
 
 const divisions = [
   {
@@ -27,39 +28,36 @@ const divisions = [
   },
   {
     id: 'ai',
-    title: 'Artificial Intelligence',
-    tagline: 'Intelligence beyond human limits',
-    desc: 'Artificial intelligence is intelligence demonstrated by machines, as opposed to the natural intelligence displayed by animals including humans.',
+    title: 'Techborg AI',
+    tagline: 'A workspace for writing, learning and coding',
+    desc: 'Techborg AI is an invite-only workspace for writing, learning and coding. Use the link in your invitation to access it.',
     details: [
-      'Machine learning and deep neural networks',
-      'Natural language processing and generation',
-      'Computer vision and image recognition',
-      'Predictive analytics and decision systems',
+      'Work through a writing task',
+      'Explore a coding question',
+      'Review responses and check them against your sources',
     ],
   },
   {
     id: 'blockchain',
-    title: 'Blockchain',
-    tagline: 'Trust without intermediaries',
-    desc: 'A blockchain is a growing list of records, called blocks, that are securely linked together using cryptography.',
+    title: 'Techborg Blockchain',
+    tagline: 'Shared records and digital identity',
+    desc: 'Explore our work on shared records and digital identity. Availability, specifications and terms are yet to be confirmed.',
     details: [
-      'Decentralized finance (DeFi) applications',
-      'Smart contracts and automated agreements',
-      'Supply chain transparency and traceability',
-      'Digital identity and secure authentication',
+      'Shared records',
+      'Digital identity',
     ],
   },
   {
     id: 'render',
-    title: 'Distributed Rendering',
-    desc: 'Cloud and distributed rendering divide a scene or sequence across multiple machines. Individual frames can render in parallel before final assembly.',
-    details: ['Blender rendering', 'Frame scheduling', 'GPU resource sharing'],
+    title: 'Techborg Render',
+    desc: 'Techborg Render connects distributed Blender rendering with creators and hardware providers. Explore the creator workflow or review the provider role.',
+    details: ['Blender rendering for creators', 'Participation for hardware providers', 'Distributed frame processing'],
   },
   {
     id: 'learn',
-    title: 'E-Learning',
-    desc: 'Digital learning combines lessons, practice and feedback in a format people can revisit at their own pace.',
-    details: ['Self-paced courses', 'Interactive exercises', 'Digital reference libraries'],
+    title: 'Techborg Learn',
+    desc: 'Explore technology courses and find a tutor with Techborg Learn. Choose a skill you want to practise and build on it with guided learning.',
+    details: ['AI-powered technology courses', 'Tutors and guided practice', 'A learner community'],
   },
   {
     id: 'os',
@@ -70,16 +68,18 @@ const divisions = [
 ]
 
 const directory = {
-  ai: [BrainCircuit, 'Models that interpret language, images and patterns.'],
-  render: [Cloud, 'Cloud computing for complex 3D scenes.'],
-  learn: [GraduationCap, 'Digital tools for self-paced learning.'],
+  learn: [GraduationCap, 'Explore technology courses and find a tutor.'],
+  ai: [BrainCircuit, 'An invite-only workspace for writing, learning and coding.'],
+  render: [Cloud, 'Distributed Blender rendering for creators and hardware providers.'],
   os: [Monitor, 'An operating system for developers.'],
   blockchain: [Blocks, 'Shared records and digital identity.'],
   drones: [Plane, 'Aerial imaging and autonomous flight.'],
   robotics: [Bot, 'Machines that work alongside people.'],
 }
-export const features = Object.entries(directory).map(([id, [Icon, summary]]) => ({
-  ...divisions.find((item) => item.id === id),
-  Icon,
-  summary,
-}))
+export const features = Object.entries(directory)
+  .filter(([id]) => isVisible(id))
+  .map(([id, [Icon, summary]]) => ({
+    ...divisions.find((item) => item.id === id),
+    Icon,
+    summary,
+  }))

@@ -3,6 +3,7 @@ import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { features } from '../data/features'
 import { products } from '../data/products'
 import { email } from '../data/site'
+import ProductLogo from '../components/ProductLogo'
 
 const documents = {
   '/privacy': [
@@ -31,10 +32,10 @@ export default function FeaturePage() {
       {feature ? (
         <>
           <p className="label">
-            <feature.Icon size={24} />
             Techborg Digital Labs
           </p>
           <h1>{feature.title}</h1>
+          <ProductLogo id={id} />
           <p>{feature.desc}</p>
           {product && (
             <div className="actions">
@@ -46,13 +47,13 @@ export default function FeaturePage() {
               <small>{product.status}</small>
             </div>
           )}
-          <h2>Key Applications</h2>
+          <h2>What to explore</h2>
           <ul>
             {feature.details.map((d) => (
               <li key={d}>{d}</li>
             ))}
           </ul>
-          <h2>Explore More</h2>
+          <h2>Explore more</h2>
           <div className="actions">
             {features
               .filter((f) => f.id !== id)

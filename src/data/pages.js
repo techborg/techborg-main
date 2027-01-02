@@ -4,10 +4,10 @@ export const origin = 'https://techborg.in'
 
 export const pages = {
   '/': {
-    name: 'Technology, Research and Entertainment',
-    headline: 'Techborg — Building the Next Generation of Digital Worlds.',
+    name: 'Engineering the Future',
+    headline: 'Techborg — Engineering the Future',
     description:
-      'Explore Techborg Digital Labs, Studios and Games: intelligent systems, research, original films and interactive experiences from India.',
+      'Meet Techborg Digital Labs, Studios and Games. Explore technology courses, an invite-only AI workspace, distributed Blender rendering and creative work from India.',
   },
   ...Object.fromEntries(
     features.map(({ id, title, summary }) => [

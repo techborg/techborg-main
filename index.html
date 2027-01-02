@@ -1,28 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0F19" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem('techborg-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#03080f' : '#0b0f19';
+      })();
+    </script>
     <!-- route-metadata -->
-    <link rel="icon" href="/mark.svg" />
+    <link rel="icon" href="/brand/Techborg-Icon-light.svg" type="image/svg+xml" />
     <!-- hero-preload:start -->
-    <link
-      rel="preload"
-      as="image"
-      href="/world-mobile.webp"
-      media="(max-width:700px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="/world-medium.webp"
-      media="(700px < width <= 1440px)"
-      fetchpriority="high"
-    />
-    <link rel="preload" as="image" href="/world.webp" media="(width > 1440px)" fetchpriority="high" />
     <!-- hero-preload:end -->
-    <meta name="theme-color" content="#03080F" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://techborg.in/world.webp" />
     <meta name="twitter:card" content="summary_large_image" />
